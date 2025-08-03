@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Million-Dollar Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f7f8fa;
+    color: #333;
+  }
+  header {
+    background: #27ae60;
+    padding: 20px 30px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+  nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  nav a:hover {
+    color: #b2f2bb;
+  }
+  main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+  }
+  section.category {
+    margin-bottom: 70px;
+  }
+  section.category h2 {
+    color: #27ae60;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    border-bottom: 3px solid #27ae60;
+    padding-bottom: 6px;
+    user-select: none;
+  }
+  /* Filters container */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .filter-group label {
+    font-weight: 600;
+    color: #444;
+  }
+  select, input[type="checkbox"] {
+    cursor: pointer;
+  }
+  select {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1.5px solid #ccc;
+    font-size: 1rem;
+  }
+  /* Products grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+    gap: 25px;
+  }
+  .product {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .product:hover {
+    transform: translateY(-6px);
+  }
+  .product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #d1f2d8;
+  }
+  .product-info {
+    padding: 18px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .product-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0 0 8px;
+    color: #1b5e20;
+  }
+  .product-desc {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 10px;
+  }
+  .product-price {
+    color: #27ae60;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  button.add-cart {
+    background: #27ae60;
+    border: none;
+    color: white;
+    padding: 12px 0;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button.add-cart:hover {
+    background: #1e874b;
+  }
+  /* Newsletter signup */
+  .newsletter {
+    background: #27ae60;
+    color: white;
+    max-width: 600px;
+    margin: 0 auto 60px;
+    padding: 30px 25px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .newsletter h3 {
+    margin: 0 0 15px;
+    font-weight: 700;
+    font-size: 1.6rem;
+  }
+  .newsletter form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .newsletter input[type="email"] {
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: none;
+    flex-grow: 1;
+    min-width: 220px;
+    font-size: 1rem;
+  }
+  .newsletter button {
+    background: white;
+    color: #27ae60;
+    border: none;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .newsletter button:hover {
+    background: #b2f2bb;
+  }
+  /* Responsive */
+  @media(max-width: 768px) {
+    header {
+      justify-content: center;
+      gap: 10px;
+    }
+    nav a {
+      margin-left: 10px;
+      font-size: 0.95rem;
+    }
+    .filters {
+      flex-direction: column;
+      gap: 15px;
+    }
+    .newsletter form {
+      flex-direction: column;
+    }
+    .newsletter input[type="email"] {
+      min-width: auto;
+      width: 100%;
+    }
+    .newsletter button {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>UnityMart</h1>
+  <nav>
+    <a href="#fitness">Fitness</a>
+    <a href="#household">Household</a>
+    <a href="#pet">Pet</a>
+    <a href="#health">Health & Wellness</a>
+    <a href="#beauty">Beauty & Skincare</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- FITNESS -->
+  <section id="fitness" class="category" data-category="fitness">
+    <h2>Fitness Products</h2>
+    <div class="filters">
+      <div class="filter-group">
+        <label><input type="checkbox" data-filter="availability" /> Availability</label>
+      </div>
+      <div class="filter-group">
+        <label for="price-filter-fitness">Price:</label>
+        <select id="price-filter-fitness" data-filter="price">
+          <option value="all">All</option>
+          <option value="under15">Under £15</option>
+          <option value="15to30">£15 - £30</option>
+          <option value="above30">Above £30</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="sort-fitness">Sort by:</label>
+        <select id="sort-fitness" data-sort>
+          <option value="best">Best selling</option>
+          <option value="price-asc">Price low to high</option>
+          <option value="price-desc">Price high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid">
+      <!-- Fitness products inserted by JS -->
+    </div>
+  </section>
+
+  <!-- HOUSEHOLD -->
+  <section id="household" class="category" data-category="household">
+    <h2>Household & Cleaning</h2>
+    <div class="filters">
+      <div class="filter-group">
+        <label><input type="checkbox" data-filter="availability" /> Availability</label>
+      </div>
+      <div class="filter-group">
+        <label for="price-filter-household">Price:</label>
+        <select id="price-filter-household" data-filter="price">
+          <option value="all">All</option>
+          <option value="under15">Under £15</option>
+          <option value="15to30">£15 - £30</option>
+          <option value="above30">Above £30</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="sort-household">Sort by:</label>
+        <select id="sort-household" data-sort>
+          <option value="best">Best selling</option>
+          <option value="price-asc">Price low to high</option>
+          <option value="price-desc">Price high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid">
+      <!-- Household products inserted by JS -->
+    </div>
+  </section>
+
+  <!-- PET -->
+  <section id="pet" class="category" data-category="pet">
+    <h2>Pet Products</h2>
+    <div class="filters">
+      <div class="filter-group">
+        <label><input type="checkbox" data-filter="availability" /> Availability</label>
+      </div>
+      <div class="filter-group">
+        <label for="price-filter-pet">Price:</label>
+        <select id="price-filter-pet" data-filter="price">
+          <option value="all">All</option>
+          <option value="under15">Under £15</option>
+          <option value="15to30">£15 - £30</option>
+          <option value="above30">Above £30</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="sort-pet">Sort by:</label>
+        <select id="sort-pet" data-sort>
+          <option value="best">Best selling</option>
+          <option value="price-asc">Price low to high</option>
+          <option value="price-desc">Price high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid">
+      <!-- Pet products inserted by JS -->
+    </div>
+  </section>
+
+  <!-- HEALTH -->
+  <section id="health" class="category" data-category="health">
+    <h2>Health & Wellness Gadgets</h2>
+    <div class="filters">
+      <div class="filter-group">
+        <label><input type="checkbox" data-filter="availability" /> Availability</label>
+      </div>
+      <div class="filter-group">
+        <label for="price-filter-health">Price:</label>
+        <select id="price-filter-health" data-filter="price">
+          <option value="all">All</option>
+          <option value="under15">Under £15</option>
+          <option value="15to30">£15 - £30</option>
+          <option value="above30">Above £30</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="sort-health">Sort by:</label>
+        <select id="sort-health" data-sort>
+          <option value="best">Best selling</option>
+          <option value="price-asc">Price low to high</option>
+          <option value="price-desc">Price high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid">
+      <!-- Health products inserted by JS -->
+    </div>
+  </section>
+
+  <!-- BEAUTY -->
+  <section id="beauty" class="category" data-category="beauty">
+    <h2>Beauty & Skincare</h2>
+    <div class="filters">
+      <div class="filter-group">
+        <label><input type="checkbox" data-filter="availability" /> Availability</label>
+      </div>
+      <div class="filter-group">
+        <label for="price-filter-beauty">Price:</label>
+        <select id="price-filter-beauty" data-filter="price">
+          <option value="all">All</option>
+          <option value="under15">Under £15</option>
+          <option value="15to30">£15 - £30</option>
+          <option value="above30">Above £30</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="sort-beauty">Sort by:</label>
+        <select id="sort-beauty" data-sort>
+          <option value="best">Best selling</option>
+          <option value="price-asc">Price low to high</option>
+          <option value="price-desc">Price high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid">
+      <!-- Beauty products inserted by JS -->
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <h3>Sign up for updates</h3>
+    <form id="newsletter-form" onsubmit="event.preventDefault(); alert('Thanks for signing up!'); this.reset();">
+      <input type="email" placeholder="Your email address" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+</main>
+
+<script>
+  // Data for all categories
+  const data = {
+    fitness: [
+      {
+        title: "Push-Up Board Set",
+        desc: "Colorful push-up board with multiple grip positions",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Push-Up+Board",
+        bestSellingRank: 1,
+      },
+      {
+        title: "Weightlifting Gloves",
+        desc: "Comfortable gloves to improve grip during lifting",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Gloves",
+        bestSellingRank: 2,
+      },
+      {
+        title: "Core Slider Discs",
+        desc: "Smooth sliders for core and full body workout",
+        price: 24.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Core+Sliders",
+        bestSellingRank: 3,
+      },
+      {
+        title: "Yoga Mat",
+        desc: "Non-slip yoga mat with good cushioning",
+        price: 24.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Yoga+Mat",
+        bestSellingRank: 4,
+      },
+      {
+        title: "Adjustable Dumbbell Set",
+        desc: "Space-saving adjustable dumbbells",
+        price: 24.99,
+        available: false,
+        img: "https://via.placeholder.com/300x180?text=Dumbbell+Set",
+        bestSellingRank: 5,
+      },
+      {
+        title: "Ab Roller with Counter",
+        desc: "Abdominal workout roller with built-in counter",
+        price: 44.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Ab+Roller",
+        bestSellingRank: 6,
+      },
+      {
+        title: "Smart Skipping Rope",
+        desc: "Smart rope with digital counter",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Skipping+Rope",
+        bestSellingRank: 7,
+      },
+      {
+        title: "Dipping Belt with Chain",
+        desc: "Heavy duty dipping belt for added resistance",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Dipping+Belt",
+        bestSellingRank: 8,
+      },
+      {
+        title: "Grip Strength Trainer",
+        desc: "Improve grip strength with this trainer",
+        price: 9.99,
+        available: false,
+        img: "https://via.placeholder.com/300x180?text=Grip+Trainer",
+        bestSellingRank: 9,
+      },
+      {
+        title: "Massage Roller Column",
+        desc: "Foam roller for muscle massage and recovery",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Massage+Roller",
+        bestSellingRank: 10,
+      },
+    ],
+    household: [
+      {
+        title: "Clothing Drawer Organizer Box",
+        desc: "Keep your clothes neat and tidy",
+        price: 3.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Organizer+Box",
+        bestSellingRank: 1,
+      },
+      {
+        title: "LED Motion Sensor Night Light",
+        desc: "Automatic night light for hallways",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Night+Light",
+        bestSellingRank: 2,
+      },
+      {
+        title: "Resealable Food Storage Bags (50pcs)",
+        desc: "Keep food fresh with resealable bags",
+        price: 19.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Storage+Bags",
+        bestSellingRank: 3,
+      },
+      {
+        title: "Rechargeable Lint Remover",
+        desc: "Remove lint and fuzz easily",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Lint+Remover",
+        bestSellingRank: 4,
+      },
+      {
+        title: "Electric Cleaning Brush (3-in-1)",
+        desc: "Electric brush for multiple cleaning tasks",
+        price: 24.99,
+        available: false,
+        img: "https://via.placeholder.com/300x180?text=Cleaning+Brush",
+        bestSellingRank: 5,
+      },
+      {
+        title: "Touchless Foaming Soap Dispenser",
+        desc: "Hygienic soap dispenser for kitchens",
+        price: 29.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Soap+Dispenser",
+        bestSellingRank: 6,
+      },
+      {
+        title: "Electric Vegetable Cutter (4 in 1)",
+        desc: "Multi-function electric cutter",
+        price: 34.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Veg+Cutter",
+        bestSellingRank: 7,
+      },
+    ],
+    pet: [
+      {
+        title: "Pet Grooming Glove Brush",
+        desc: "Soft glove brush for pet grooming",
+        price: 2.50,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Grooming+Glove",
+        bestSellingRank: 1,
+      },
+      {
+        title: "Automatic Pet Feeder with Water Fountain",
+        desc: "Feed your pet automatically with water fountain",
+        price: 19.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Pet+Feeder",
+        bestSellingRank: 2,
+      },
+      {
+        title: "Interactive Plush Jumping Ball Toy",
+        desc: "Fun interactive toy for pets",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Jumping+Ball",
+        bestSellingRank: 3,
+      },
+      {
+        title: "Pet Hair Remover Roller – UNTIOUR",
+        desc: "Roller for pet hair removal",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Hair+Remover",
+        bestSellingRank: 4,
+      },
+      {
+        title: "Rechargeable LED Dog Collar",
+        desc: "LED collar for night safety",
+        price: 19.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=LED+Collar",
+        bestSellingRank: 5,
+      },
+      {
+        title: "Dental Chew Stick Toy",
+        desc: "Dental health toy for dogs",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Chew+Toy",
+        bestSellingRank: 6,
+      },
+      {
+        title: "Starfish Slow Feeder Bowl",
+        desc: "Slow feeding bowl for pets",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Feeder+Bowl",
+        bestSellingRank: 7,
+      },
+      {
+        title: "Dog & Cat Cooling Mat",
+        desc: "Cooling mat for hot days",
+        price: 19.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Cooling+Mat",
+        bestSellingRank: 8,
+      },
+      {
+        title: "Portable Pet Water Bottle",
+        desc: "On-the-go water bottle for pets",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Water+Bottle",
+        bestSellingRank: 9,
+      },
+      {
+        title: "Waterproof Dog Car Seat Cover",
+        desc: "Protect your car seats",
+        price: 19.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Car+Seat+Cover",
+        bestSellingRank: 10,
+      },
+    ],
+    health: [
+      {
+        title: "Compression Socks",
+        desc: "Comfortable socks for improved circulation",
+        price: 4.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Compression+Socks",
+        bestSellingRank: 1,
+      },
+      {
+        title: "TENS EMS Machine",
+        desc: "Pain relief device with electrical stimulation",
+        price: 7.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=TENS+Machine",
+        bestSellingRank: 2,
+      },
+      {
+        title: "USB Heated Neck & Shoulder Wrap",
+        desc: "Heated wrap for neck and shoulders",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Heated+Wrap",
+        bestSellingRank: 3,
+      },
+      {
+        title: "Portable Mini Nebulizer",
+        desc: "Nebulizer for adults & kids",
+        price: 11.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Nebulizer",
+        bestSellingRank: 4,
+      },
+      {
+        title: "Ear Wax Remover with HD Camera",
+        desc: "Electric pore cleaner kit",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Wax+Remover",
+        bestSellingRank: 5,
+      },
+      {
+        title: "Resistance Bands Set",
+        desc: "Set of resistance bands for workouts",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Resistance+Bands",
+        bestSellingRank: 6,
+      },
+      {
+        title: "Infrared Thermometer",
+        desc: "Accurate no-contact thermometer",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Thermometer",
+        bestSellingRank: 7,
+      },
+      {
+        title: "Mini USB Aroma Diffuser",
+        desc: "Portable aroma diffuser",
+        price: 24.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Aroma+Diffuser",
+        bestSellingRank: 8,
+      },
+      {
+        title: "Orthopedic Knee Brace",
+        desc: "Support brace for knees",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Knee+Brace",
+        bestSellingRank: 9,
+      },
+      {
+        title: "Fitness Tracker Smartwatch",
+        desc: "Track your fitness and health",
+        price: 34.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Fitness+Tracker",
+        bestSellingRank: 10,
+      },
+      {
+        title: "Massage Gun",
+        desc: "Deep tissue massage device",
+        price: 24.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Massage+Gun",
+        bestSellingRank: 11,
+      },
+      {
+        title: "Posture Corrector Brace",
+        desc: "Improve posture comfortably",
+        price: 14.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Posture+Brace",
+        bestSellingRank: 12,
+      },
+    ],
+    beauty: [
+      {
+        title: "Electric Nano Steam Eye Massager",
+        desc: "Relieves eye fatigue with adjustable strap",
+        price: 24.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Eye+Massager",
+        bestSellingRank: 1,
+      },
+      {
+        title: "Blackhead Remover Vacuum",
+        desc: "Electric pore cleaner kit",
+        price: 11.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Blackhead+Vacuum",
+        bestSellingRank: 2,
+      },
+      {
+        title: "Reusable Cotton Makeup Remover Pads (12-Pack)",
+        desc: "Eco-friendly cotton pads with mesh bag",
+        price: 6.00,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Cotton+Pads",
+        bestSellingRank: 3,
+      },
+      {
+        title: "Vitamin C Facial Essence",
+        desc: "Brighten your skin with vitamin C",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Vitamin+C+Essence",
+        bestSellingRank: 4,
+      },
+      {
+        title: "Deep Pore Silicone Facial Cleansing Brush",
+        desc: "Gentle, effective skincare & makeup removal",
+        price: 9.99,
+        available: true,
+        img: "https://via.placeholder.com/300x180?text=Silicone+Brush",
+        bestSellingRank: 5,
+      },
+    ],
+  };
+
+  // Utility to create product card HTML
+  function createProductHTML(p) {
+    return `
+      <div class="product" data-price="${p.price}" data-available="${p.available}" data-best-selling="${p.bestSellingRank}">
+        <img src="${p.img}" alt="${p.title}" />
+        <div class="product-info">
+          <h3 class="product-title">${p.title}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-price">£${p.price.toFixed(2)}</div>
+          <button class="add-cart" aria-label="Add ${p.title} to cart">Add to Cart</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Render products inside each category
+  function renderProducts(category) {
+    const container = document.querySelector(`#${category} .product-grid`);
+    if (!container) return;
+
+    // Initially, sort by best selling ascending
+    const products = [...data[category]];
+    products.sort((a,b) => a.bestSellingRank - b.bestSellingRank);
+
+    container.innerHTML = products.map(createProductHTML).join('');
+  }
+
+  // Initial render all
+  Object.keys(data).forEach(cat => renderProducts(cat));
+
+  // Filtering and sorting logic
+  function applyFiltersAndSort(category) {
+    const section = document.getElementById(category);
+    const container = section.querySelector('.product-grid');
+    const availabilityCheckbox = section.querySelector('input[data-filter="availability"]');
+    const priceSelect = section.querySelector('select[data-filter="price"]');
+    const sortSelect = section.querySelector('select[data-sort]');
+
+    let filtered = data[category].filter(p => {
+      if (availabilityCheckbox.checked && !p.available) return false;
+      const priceFilter = priceSelect.value;
+      if (priceFilter === 'under15' && p.price >= 15) return false;
+      if (priceFilter === '15to30' && (p.price < 15 || p.price > 30)) return false;
+      if (priceFilter === 'above30' && p.price <= 30) return false;
+      return true;
+    });
+
+    // Sorting
+    const sortValue = sortSelect.value;
+    if (sortValue === 'price-asc') {
+      filtered.sort((a,b) => a.price - b.price);
+    } else if (sortValue === 'price-desc') {
+      filtered.sort((a,b) => b.price - a.price);
+    } else if (sortValue === 'best') {
+      filtered.sort((a,b) => a.bestSellingRank - b.bestSellingRank);
+    }
+
+    container.innerHTML = filtered.map(createProductHTML).join('');
+  }
+
+  // Attach event listeners to filters and sorting
+  Object.keys(data).forEach(category => {
+    const section = document.getElementById(category);
+    const availabilityCheckbox = section.querySelector('input[data-filter="availability"]');
+    const priceSelect = section.querySelector('select[data-filter="price"]');
+    const sortSelect = section.querySelector('select[data-sort]');
+
+    [availabilityCheckbox, priceSelect, sortSelect].forEach(element => {
+      if (element) {
+        element.addEventListener('change', () => applyFiltersAndSort(category));
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
